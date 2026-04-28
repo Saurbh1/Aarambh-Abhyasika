@@ -1,0 +1,126 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Premium navy + gold palette */
+    --background: 222 47% 6%;
+    --foreground: 40 30% 96%;
+
+    --card: 222 40% 9%;
+    --card-foreground: 40 30% 96%;
+
+    --popover: 222 40% 9%;
+    --popover-foreground: 40 30% 96%;
+
+    --primary: 42 65% 55%;            /* Gold */
+    --primary-foreground: 222 47% 8%;
+    --primary-glow: 42 85% 68%;
+
+    --secondary: 222 35% 14%;
+    --secondary-foreground: 40 30% 96%;
+
+    --muted: 222 30% 16%;
+    --muted-foreground: 40 10% 70%;
+
+    --accent: 42 65% 55%;
+    --accent-foreground: 222 47% 8%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 40 30% 96%;
+
+    --border: 222 30% 18%;
+    --input: 222 30% 14%;
+    --ring: 42 65% 55%;
+
+    --navy-deep: 222 50% 5%;
+    --navy: 222 47% 9%;
+    --navy-soft: 222 40% 14%;
+    --gold: 42 65% 55%;
+    --gold-light: 42 85% 70%;
+    --gold-deep: 38 60% 42%;
+
+    --gradient-hero: linear-gradient(135deg, hsl(222 50% 6% / 0.92), hsl(222 47% 10% / 0.78));
+    --gradient-gold: linear-gradient(135deg, hsl(var(--gold-light)), hsl(var(--gold)));
+    --gradient-radial-gold: radial-gradient(circle at 50% 50%, hsl(var(--gold) / 0.18), transparent 70%);
+    --gradient-card: linear-gradient(145deg, hsl(222 40% 11% / 0.8), hsl(222 35% 8% / 0.6));
+
+    --shadow-gold: 0 20px 60px -20px hsl(var(--gold) / 0.45);
+    --shadow-elegant: 0 30px 80px -30px hsl(222 60% 2% / 0.7);
+    --shadow-glow: 0 0 40px hsl(var(--gold) / 0.35);
+
+    --radius: 0.875rem;
+    --transition-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+
+@layer base {
+  * { @apply border-border; }
+  html { scroll-behavior: smooth; }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Inter', system-ui, sans-serif;
+    background-image:
+      radial-gradient(ellipse at top, hsl(222 50% 12% / 0.6), transparent 60%),
+      radial-gradient(ellipse at bottom right, hsl(42 65% 30% / 0.08), transparent 50%);
+    background-attachment: fixed;
+  }
+  h1, h2, h3, h4 { font-family: 'Playfair Display', serif; letter-spacing: -0.01em; }
+}
+
+@layer components {
+  .glass {
+    @apply backdrop-blur-xl border border-white/10;
+    background: linear-gradient(145deg, hsl(222 40% 14% / 0.55), hsl(222 35% 8% / 0.4));
+  }
+  .glass-strong {
+    @apply backdrop-blur-2xl border border-white/10;
+    background: linear-gradient(145deg, hsl(222 40% 16% / 0.85), hsl(222 35% 10% / 0.7));
+  }
+  .text-gold {
+    background: var(--gradient-gold);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .gold-border {
+    border: 1px solid hsl(var(--gold) / 0.3);
+  }
+  .section-pad { @apply py-20 md:py-28 px-5 md:px-8; }
+  .container-tight { @apply max-w-6xl mx-auto; }
+}
+
+@layer utilities {
+  .animate-float { animation: float 6s ease-in-out infinite; }
+  .animate-float-slow { animation: float 9s ease-in-out infinite; }
+  .animate-fade-up { animation: fade-up 0.8s var(--transition-smooth) both; }
+  .animate-fade-in { animation: fade-in 0.9s ease-out both; }
+  .animate-scale-in { animation: scale-in 0.6s var(--transition-smooth) both; }
+  .animate-shimmer { background-size: 200% 100%; animation: shimmer 3s linear infinite; }
+  .reveal { opacity: 0; transform: translateY(30px); transition: all 0.9s var(--transition-smooth); }
+  .reveal.in { opacity: 1; transform: none; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-14px); }
+}
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes scale-in {
+  from { opacity: 0; transform: scale(0.94); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
